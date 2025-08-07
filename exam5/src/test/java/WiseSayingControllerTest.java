@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.io.IOException;
 
-import static com.back.AppTest.run;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class WiseSayingControllerTest {
@@ -25,7 +24,7 @@ class WiseSayingControllerTest {
     @DisplayName("등록")
     void createWiseSayingTest() throws IOException {
 
-        final String out = run("""
+        final String out = AppTest.run("""
                 등록
                 현재를 사랑하라.
                 작자미상
@@ -42,7 +41,7 @@ class WiseSayingControllerTest {
     @DisplayName("목록")
     void getWiseSayingTest() throws IOException {
 
-        final String out = run(
+        final String out = AppTest.run(
                 """
                 등록
                 현재를 사랑하라.
@@ -64,7 +63,7 @@ class WiseSayingControllerTest {
     @Test
     @DisplayName("삭제")
     void deleteWiseSayingTest() throws IOException {
-        final String out = run(
+        final String out = AppTest.run(
                 """
                       등록
                       현재를 사랑하라.
@@ -86,7 +85,7 @@ class WiseSayingControllerTest {
     @Test
     @DisplayName("수정")
     void updateWiseSayingTest() throws IOException {
-        final String out = run(
+        final String out = AppTest.run(
                 """
                       등록
                       현재를 사랑하라.
@@ -122,7 +121,7 @@ class WiseSayingControllerTest {
 
         File file = new File("src/main/java/com/back/db/wiseSaying/data.json");
 
-        final String out = run(
+        final String out = AppTest.run(
                 """
                       등록
                       현재를 사랑하라.
@@ -149,5 +148,42 @@ class WiseSayingControllerTest {
                 .exists()
                 .isFile();
 
+    }
+
+    @Test
+    @DisplayName("빌드")
+    void searchWiseSayings() throws IOException {
+
+        File file = new File("src/main/java/com/back/db/wiseSaying/data.json");
+
+        final String out = AppTest.run(
+                """
+                      등록
+                      현재를 사랑하라.
+                      작자미상
+                      등록
+                      과거에 집착하지 마라.
+                      작자미상
+                      목록?keywordType=content&keyword=과거
+                      목록?keywordType=author&keyword=작자
+                      종료
+                      """);
+
+        assertThat(out)
+                .contains("----------------------")
+                .contains("검색타입 : content")
+                .contains("검색어 : 과거")
+                .contains("----------------------")
+                .contains("번호 / 작가 / 명언")
+                .contains("----------------------")
+                .contains("d2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("----------------------")
+                .contains("검색타입 : author")
+                .contains("검색어 : 작자")
+                .contains("----------------------")
+                .contains("번호 / 작가 / 명언")
+                .contains("----------------------")
+                .contains("d2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("1 / 작자미상 / 현재를 사랑하라.");
     }
 }
