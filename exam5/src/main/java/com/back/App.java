@@ -10,7 +10,7 @@ import java.util.Scanner;
 
 public class App {
 
-    Scanner sc = new Scanner(System.in);
+    public Scanner sc = new Scanner(System.in);
     private final WiseSayingController wiseSayingController = new WiseSayingController();
     public void run() throws IOException {
         String command = "";
