@@ -3,6 +3,7 @@ package com.back;
 import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
 import com.back.dto.response.WiseSayingResponse;
+import com.back.dto.response.WiseSayingSearchResponse;
 
 import java.io.IOException;
 import java.util.List;
@@ -40,5 +41,9 @@ public class WiseSayingController {
 
     public String createAllWiseSayingJson() throws IOException {
         return wiseSayingService.createAllWiseSayingJson();
+    }
+
+    public WiseSayingSearchResponse searchWiseSayings(String command) {
+        return wiseSayingService.searchWiseSayings(command);
     }
 }

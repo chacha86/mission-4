@@ -4,6 +4,7 @@ import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
 import com.back.dto.response.FindIdResponse;
 import com.back.dto.response.WiseSayingResponse;
+import com.back.dto.response.WiseSayingSearchResponse;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -121,4 +122,27 @@ public class WiseSayingService {
         bw.close();
         return "data.json 파일의 내용이 갱신되었습니다.";
     }
+
+    public WiseSayingSearchResponse searchWiseSayings(String command) {
+        String keywordType = getKeywordType(command);
+        String keyword = getKeyword(command);
+        List<WiseSaying> wiseSayingList = findByKeyword(keywordType, keyword);
+        return WiseSayingSearchResponse.of(wiseSayingList,keywordType,keyword);
+    }
+
+    private List<WiseSaying> findByKeyword(String keywordType, String keyword) {
+        if(keywordType.equals("author"))
+            return wiseSayingRepository.findByAuthor(keyword);
+        return wiseSayingRepository.findByContent(keyword);
+    }
+
+    private String getKeyword(String command) {
+        return command.split("=")[2];
+    }
+
+    private String getKeywordType(String command) {
+        return command.split("=")[1].split("&")[0];
+    }
+
+
 }

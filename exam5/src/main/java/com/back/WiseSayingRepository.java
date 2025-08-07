@@ -52,4 +52,17 @@ public class WiseSayingRepository {
         return wiseSayings;
     }
 
+    public List<WiseSaying> findByAuthor(String keyword) {
+        return wiseSayings.stream()
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .filter(i -> i.getAuthor().contains(keyword))
+                .collect(Collectors.toList());
+    }
+
+    public List<WiseSaying> findByContent(String keyword) {
+        return wiseSayings.stream()
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .filter(i -> i.getContent().contains(keyword))
+                .collect(Collectors.toList());
+    }
 }

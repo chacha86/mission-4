@@ -3,6 +3,7 @@ package com.back;
 import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
 import com.back.dto.response.WiseSayingResponse;
+import com.back.dto.response.WiseSayingSearchResponse;
 
 import java.io.IOException;
 import java.util.List;
@@ -56,6 +57,18 @@ public class App {
             } else if (command.equals("빌드")) {
                 String msg = wiseSayingController.createAllWiseSayingJson();
                 System.out.println(msg);
+            } else if (command.contains("목록?keywordType=")) {
+                WiseSayingSearchResponse responseList = wiseSayingController.searchWiseSayings(command);
+                List<WiseSaying> list = responseList.wiseSayingList();
+                System.out.println("----------------------");
+                System.out.println("검색타입 : " + responseList.keywordType());
+                System.out.println("검색어 : " + responseList.keyword());
+                System.out.println("----------------------");
+                System.out.println("번호 / 작가 / 명언");
+                System.out.println("----------------------");
+                for (WiseSaying wiseSaying : list) {
+                    System.out.println("%d / %s / %s".formatted(wiseSaying.getId(), wiseSaying.getAuthor(), wiseSaying.getContent()));
+                }
             } else {
                 System.out.println("명령어가 존재하지 않습니다.");
             }
