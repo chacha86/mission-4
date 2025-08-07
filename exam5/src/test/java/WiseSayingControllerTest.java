@@ -151,7 +151,7 @@ class WiseSayingControllerTest {
     }
 
     @Test
-    @DisplayName("빌드")
+    @DisplayName("검색")
     void searchWiseSayings() throws IOException {
 
         File file = new File("src/main/java/com/back/db/wiseSaying/data.json");
