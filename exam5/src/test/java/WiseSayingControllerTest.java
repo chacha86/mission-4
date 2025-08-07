@@ -154,8 +154,6 @@ class WiseSayingControllerTest {
     @DisplayName("검색")
     void searchWiseSayings() throws IOException {
 
-        File file = new File("src/main/java/com/back/db/wiseSaying/data.json");
-
         final String out = AppTest.run(
                 """
                       등록
@@ -176,14 +174,14 @@ class WiseSayingControllerTest {
                 .contains("----------------------")
                 .contains("번호 / 작가 / 명언")
                 .contains("----------------------")
-                .contains("d2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("2 / 작자미상 / 과거에 집착하지 마라.")
                 .contains("----------------------")
                 .contains("검색타입 : author")
                 .contains("검색어 : 작자")
                 .contains("----------------------")
                 .contains("번호 / 작가 / 명언")
                 .contains("----------------------")
-                .contains("d2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("2 / 작자미상 / 과거에 집착하지 마라.")
                 .contains("1 / 작자미상 / 현재를 사랑하라.");
     }
 }
