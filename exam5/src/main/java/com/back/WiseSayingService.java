@@ -1,8 +1,10 @@
 package com.back;
 
+import com.back.dto.request.WiseSayingGetRequest;
 import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
 import com.back.dto.response.FindIdResponse;
+import com.back.dto.response.SearchResponse;
 import com.back.dto.response.WiseSayingResponse;
 import com.back.dto.response.WiseSayingSearchResponse;
 
@@ -11,6 +13,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 public class WiseSayingService {
 
@@ -124,24 +127,14 @@ public class WiseSayingService {
     }
 
     public WiseSayingSearchResponse searchWiseSayings(String command) {
-        String keywordType = getKeywordType(command);
-        String keyword = getKeyword(command);
-        List<WiseSaying> wiseSayingList = findByKeyword(keywordType, keyword);
-        return WiseSayingSearchResponse.of(wiseSayingList,keywordType,keyword);
+        Map<String, String> map = WiseSayingGetRequest.setMap(command);
+        SearchResponse response = SearchResponse.of(map);
+        List<WiseSaying> list = findAllByKeyword(response);
+        return WiseSayingSearchResponse.of(list,response);
     }
 
-    private List<WiseSaying> findByKeyword(String keywordType, String keyword) {
-        if(keywordType.equals("author"))
-            return wiseSayingRepository.findByAuthor(keyword);
-        return wiseSayingRepository.findByContent(keyword);
-    }
-
-    private String getKeyword(String command) {
-        return command.split("=")[2];
-    }
-
-    private String getKeywordType(String command) {
-        return command.split("=")[1].split("&")[0];
+    private List<WiseSaying> findAllByKeyword(SearchResponse response) {
+        return wiseSayingRepository.findAllBySearch(response);
     }
 
 

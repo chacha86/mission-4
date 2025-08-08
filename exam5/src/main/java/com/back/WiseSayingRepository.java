@@ -1,5 +1,7 @@
 package com.back;
 
+import com.back.dto.response.SearchResponse;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -63,6 +65,12 @@ public class WiseSayingRepository {
         return wiseSayings.stream()
                 .sorted(Comparator.comparing(WiseSaying::getId).reversed())
                 .filter(i -> i.getContent().contains(keyword))
+                .collect(Collectors.toList());
+    }
+
+    public List<WiseSaying> findAllBySearch(SearchResponse response) {
+        return wiseSayings.stream()
+                .filter(i -> response.keywordType().equals("author") ? i.getAuthor().contains(response.keyword()) : i.getContent().contains(response.keyword()))
                 .collect(Collectors.toList());
     }
 }

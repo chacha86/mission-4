@@ -6,10 +6,9 @@ import java.util.List;
 
 public record WiseSayingSearchResponse(
         List<WiseSaying> wiseSayingList,
-        String keywordType,
-        String keyword
+        SearchResponse searchResponse
 ) {
-    public static WiseSayingSearchResponse of(List<WiseSaying> wiseSayingList, String keywordType,String keyword) {
-        return new WiseSayingSearchResponse(wiseSayingList, keywordType, keyword);
+    public static WiseSayingSearchResponse of(List<WiseSaying> wiseSayingList , SearchResponse searchResponse) {
+        return new WiseSayingSearchResponse(wiseSayingList, searchResponse);
     }
 }

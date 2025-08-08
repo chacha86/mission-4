@@ -2,6 +2,7 @@ package com.back;
 
 import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
+import com.back.dto.response.SearchResponse;
 import com.back.dto.response.WiseSayingResponse;
 import com.back.dto.response.WiseSayingSearchResponse;
 
@@ -60,9 +61,10 @@ public class App {
             } else if (command.contains("목록?keywordType=")) {
                 WiseSayingSearchResponse responseList = wiseSayingController.searchWiseSayings(command);
                 List<WiseSaying> list = responseList.wiseSayingList();
+                SearchResponse response = responseList.searchResponse();
                 System.out.println("----------------------");
-                System.out.println("검색타입 : " + responseList.keywordType());
-                System.out.println("검색어 : " + responseList.keyword());
+                System.out.println("검색타입 : " + response.keywordType());
+                System.out.println("검색어 : " + response.keyword());
                 System.out.println("----------------------");
                 System.out.println("번호 / 작가 / 명언");
                 System.out.println("----------------------");
