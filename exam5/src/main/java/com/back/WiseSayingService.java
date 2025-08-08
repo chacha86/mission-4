@@ -3,10 +3,7 @@ package com.back;
 import com.back.dto.request.WiseSayingGetRequest;
 import com.back.dto.request.WiseSayingRequest;
 import com.back.dto.request.WiseSayingUpdateResponse;
-import com.back.dto.response.FindIdResponse;
-import com.back.dto.response.SearchResponse;
-import com.back.dto.response.WiseSayingResponse;
-import com.back.dto.response.WiseSayingSearchResponse;
+import com.back.dto.response.*;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -129,11 +126,16 @@ public class WiseSayingService {
     public WiseSayingSearchResponse searchWiseSayings(String command) {
         Map<String, String> map = WiseSayingGetRequest.setMap(command);
         SearchResponse response = SearchResponse.of(map);
-        List<WiseSaying> list = findAllByKeyword(response);
-        return WiseSayingSearchResponse.of(list,response);
+        PageResponse pageResponse = findAllByKeyword(response);
+        boolean hasKeyWordType = hasKeyWordType(response);
+        return WiseSayingSearchResponse.of(pageResponse,response,hasKeyWordType);
     }
 
-    private List<WiseSaying> findAllByKeyword(SearchResponse response) {
+    private boolean hasKeyWordType(SearchResponse response) {
+        return response.keywordType() != null;
+    }
+
+    private PageResponse findAllByKeyword(SearchResponse response) {
         return wiseSayingRepository.findAllBySearch(response);
     }
 

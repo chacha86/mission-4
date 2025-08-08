@@ -1,5 +1,6 @@
 package com.back;
 
+import com.back.dto.response.PageResponse;
 import com.back.dto.response.SearchResponse;
 
 import java.util.ArrayList;
@@ -54,23 +55,12 @@ public class WiseSayingRepository {
         return wiseSayings;
     }
 
-    public List<WiseSaying> findByAuthor(String keyword) {
-        return wiseSayings.stream()
+    public PageResponse findAllBySearch(SearchResponse response) {
+        List<WiseSaying> wiseSayingList = wiseSayings.stream()
                 .sorted(Comparator.comparing(WiseSaying::getId).reversed())
-                .filter(i -> i.getAuthor().contains(keyword))
-                .collect(Collectors.toList());
-    }
-
-    public List<WiseSaying> findByContent(String keyword) {
-        return wiseSayings.stream()
-                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
-                .filter(i -> i.getContent().contains(keyword))
-                .collect(Collectors.toList());
-    }
-
-    public List<WiseSaying> findAllBySearch(SearchResponse response) {
-        return wiseSayings.stream()
                 .filter(i -> response.keywordType().equals("author") ? i.getAuthor().contains(response.keyword()) : i.getContent().contains(response.keyword()))
                 .collect(Collectors.toList());
+        int totalPages = (wiseSayingList.size() + 4) / 5;
+        return PageResponse.of(wiseSayingList, response.pageCount(), totalPages);
     }
 }

@@ -10,7 +10,7 @@ public record SearchResponse(
     public static SearchResponse of(Map<String, String> map) {
         String keywordType = map.getOrDefault("keywordType","");
         String keyword = map.getOrDefault("keyword","");
-        int pageCount = Integer.parseInt(map.getOrDefault("pageCount","1"));
+        int pageCount = Integer.parseInt(map.getOrDefault("page","1"));
         return new SearchResponse(keywordType, keyword, pageCount);
     }
 }

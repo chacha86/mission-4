@@ -1,14 +1,11 @@
 package com.back.dto.response;
 
-import com.back.WiseSaying;
-
-import java.util.List;
-
 public record WiseSayingSearchResponse(
-        List<WiseSaying> wiseSayingList,
-        SearchResponse searchResponse
+        PageResponse pageResponse,
+        SearchResponse searchResponse,
+        boolean hasKeywordType
 ) {
-    public static WiseSayingSearchResponse of(List<WiseSaying> wiseSayingList , SearchResponse searchResponse) {
-        return new WiseSayingSearchResponse(wiseSayingList, searchResponse);
+    public static WiseSayingSearchResponse of(PageResponse pageResponse, SearchResponse searchResponse, boolean hasKeywordType) {
+        return new WiseSayingSearchResponse(pageResponse, searchResponse,hasKeywordType);
     }
 }
