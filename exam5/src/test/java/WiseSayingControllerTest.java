@@ -193,15 +193,40 @@ class WiseSayingControllerTest {
 
         WiseSayingController controller = new WiseSayingController();
 
-        for (int i = 1; i < 11; i++) {
-            WiseSayingRequest request = WiseSayingRequest.of("작자미상 %d".formatted(i), "명언 %d".formatted(i));
-            controller.createWiseSaying(request);
-        }
-
         final String out = AppTest.run(
                 """
+                등록
+                명언 1
+                작자미상 1
+                등록
+                명언 2
+                작자미상 2
+                등록
+                명언 3
+                작자미상 3
+                등록
+                명언 4
+                작자미상 4
+                등록
+                명언 5
+                작자미상 5
+                등록
+                명언 6
+                작자미상 6
+                등록
+                명언 7
+                작자미상 7
+                등록
+                명언 8
+                작자미상 8
+                등록
+                명언 9
+                작자미상 9
+                등록
+                명언 10
+                작자미상 10
                 목록
-                명령) 목록?page=2
+                목록?page=2
                 종료
                 """);
 
